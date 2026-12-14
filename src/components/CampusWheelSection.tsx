@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
@@ -28,11 +29,11 @@ export default function CampusWheelSection() {
   return (
     <section
       id="campus-wheel"
-      className="heritage-bg text-amber-50 relative overflow-hidden py-14 sm:py-20"
+      className="heritage-bg text-amber-50 relative overflow-hidden py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Editorial Spotlight */}
-        <div className="lg:col-span-5 space-y-5 z-10">
+        {/* Left Editorial Spotlight with Live Photo Preview */}
+        <div className="lg:col-span-5 space-y-4 z-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/30 px-3.5 py-1 text-xs font-bold tracking-widest text-amber-300">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{active.tag}</span>
@@ -42,11 +43,20 @@ export default function CampusWheelSection() {
             {active.title}
           </h1>
 
-          <p className="inline-block rounded-lg bg-amber-500 text-stone-950 font-extrabold text-xs px-3 py-1.5 tracking-wide">
-            {active.highlight}
-          </p>
+          {/* Live Spotlight Photo Banner */}
+          <div className="relative h-44 sm:h-48 w-full rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-xl">
+            <img
+              src={active.image}
+              alt={active.title}
+              className="h-full w-full object-cover transition-all duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/15 to-transparent" />
+            <span className="absolute bottom-3 left-3 rounded-lg bg-amber-400 text-stone-950 font-extrabold text-xs px-3 py-1 tracking-wide shadow">
+              {active.highlight}
+            </span>
+          </div>
 
-          <p className="text-sm sm:text-base text-amber-100/85 leading-relaxed">
+          <p className="text-sm sm:text-base text-amber-100/90 leading-relaxed">
             {active.description}
           </p>
 
@@ -63,7 +73,7 @@ export default function CampusWheelSection() {
           </ul>
 
           {/* Wheel Rotation Controls */}
-          <div className="flex flex-wrap items-center gap-3 pt-3">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
               onClick={goPrev}
@@ -89,19 +99,19 @@ export default function CampusWheelSection() {
 
         {/* Right Interactive Rotating Round Table / Wheel */}
         <div className="lg:col-span-7 flex flex-col items-center justify-center relative">
-          <div className="relative w-[310px] h-[310px] sm:w-[440px] sm:h-[440px] flex items-center justify-center">
+          <div className="relative w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] flex items-center justify-center">
             {/* Rotating Parchment Disc */}
             <div
-              className="parchment-wheel w-full h-full rounded-full border-4 border-amber-300/60 relative transition-transform duration-700 ease-out"
+              className="parchment-wheel w-full h-full rounded-full border-4 border-amber-300/70 relative transition-transform duration-700 ease-out"
               style={{ transform: `rotate(${wheelRotation}deg)` }}
             >
               {/* Decorative Inner Ring */}
               <div className="absolute inset-8 sm:inset-12 rounded-full border border-dashed border-rose-900/25 pointer-events-none" />
 
-              {/* 6 Clickable Medallions */}
+              {/* 6 Clickable Photo Medallions */}
               {CAMPUS_WHEEL_SLICES.map((slice, idx) => {
                 const angleRad = ((idx * stepAngle - 180) * Math.PI) / 180;
-                const radiusPct = 37;
+                const radiusPct = 36;
                 const xPct = 50 + radiusPct * Math.cos(angleRad);
                 const yPct = 50 + radiusPct * Math.sin(angleRad);
                 const isSelected = idx === activeIndex;
@@ -116,18 +126,28 @@ export default function CampusWheelSection() {
                       top: `${yPct}%`,
                       transform: `translate(-50%, -50%) rotate(${-wheelRotation}deg)`,
                     }}
-                    className={`absolute h-20 w-20 sm:h-24 sm:w-24 rounded-full flex flex-col items-center justify-center text-center p-1.5 transition-all duration-500 border-2 shadow-lg ${
+                    className={`absolute h-20 w-20 sm:h-28 sm:w-28 rounded-full overflow-hidden transition-all duration-500 border-2 shadow-xl ${
                       isSelected
-                        ? `bg-gradient-to-br ${slice.accentBg} text-white border-amber-300 scale-115 ring-4 ring-amber-400/50 z-20`
-                        : "bg-white/95 hover:bg-amber-50 text-stone-800 border-amber-700/25 z-10"
+                        ? "border-amber-300 scale-115 ring-4 ring-amber-400/70 z-20"
+                        : "border-white/90 opacity-90 hover:opacity-100 z-10"
                     }`}
                   >
-                    <span className="text-xl sm:text-2xl leading-none">
-                      {slice.emoji}
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-1">
-                      {slice.shortLabel}
-                    </span>
+                    <img
+                      src={slice.image}
+                      alt={slice.shortLabel}
+                      className="h-full w-full object-cover"
+                    />
+                    <div
+                      className={`absolute inset-0 flex items-end justify-center pb-2 px-1 text-center ${
+                        isSelected
+                          ? "bg-gradient-to-t from-rose-950/90 via-rose-950/30 to-transparent"
+                          : "bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-transparent"
+                      }`}
+                    >
+                      <span className="text-[9px] sm:text-[11px] font-black text-white leading-tight drop-shadow">
+                        {slice.shortLabel}
+                      </span>
+                    </div>
                   </button>
                 );
               })}
@@ -147,7 +167,7 @@ export default function CampusWheelSection() {
             </div>
           </div>
 
-          {/* Mobile Quick Pills */}
+          {/* Quick Category Pills */}
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {CAMPUS_WHEEL_SLICES.map((slice, idx) => (
               <button

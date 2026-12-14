@@ -19,6 +19,136 @@ export const LIVE_ANNOUNCEMENTS = [
   "ANNUAL SPORTS MEET & SCIENCE EXHIBITION ON 18 DEC 2026 AT JAIPUR CAMPUS",
 ];
 
+export const SCHOOL_TRUST_STATS = [
+  { value: "18+", label: "Years of Excellence", sub: "Est. 2008, Jaipur" },
+  { value: "1,850+", label: "Happy Students", sub: "LKG to Class 12" },
+  { value: "100%", label: "CBSE Board Result", sub: "10 Years Running" },
+  { value: "85+", label: "Qualified Faculty", sub: "1:22 Mentor Ratio" },
+];
+
+export interface CampusPhotoItem {
+  id: string;
+  title: string;
+  category: "Campus" | "Academics" | "Labs" | "Celebrations";
+  caption: string;
+  image: string;
+}
+
+export const CAMPUS_PHOTO_CAROUSEL: CampusPhotoItem[] = [
+  {
+    id: "campus-main",
+    title: "Vaishali Nagar Smart Campus",
+    category: "Campus",
+    caption: "2-acre CCTV-monitored academic block with airy classrooms and green courtyard.",
+    image:
+      "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "smart-class",
+    title: "Interactive Digital Classrooms",
+    category: "Academics",
+    caption: "Concept-driven NCERT teaching with visual smart boards and personal attention.",
+    image:
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "robotics-lab",
+    title: "Atal Tinkering & Robotics Lab",
+    category: "Labs",
+    caption: "Hands-on 3D printing, STEM kits, and electronics prototyping for Classes 6–12.",
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "annual-day",
+    title: "Annual Day Mahotsav 'Udaan'",
+    category: "Celebrations",
+    caption: "Grand stage performances celebrating Rajasthani folk heritage, music, and drama.",
+    image:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "library",
+    title: "8,000+ Volume Central Library",
+    category: "Campus",
+    caption: "Quiet reading sanctuary stocked with reference books, journals, and Olympiad guides.",
+    image:
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "computer-lab",
+    title: "Modern Computer & Coding Wing",
+    category: "Labs",
+    caption: "Dedicated 1:1 workstations teaching Python, Scratch, and CBSE IT Code 402.",
+    image:
+      "https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "cultural-fest",
+    title: "Republic Day & Cultural Parades",
+    category: "Celebrations",
+    caption: "Flag hoisting, march past, and patriotic showcases graced by distinguished guests.",
+    image:
+      "https://images.unsplash.com/photo-1444623151656-030273ddb785?auto=format&fit=crop&w=1400&q=80",
+  },
+  {
+    id: "mentorship",
+    title: "Group Projects & Olympiad Prep",
+    category: "Academics",
+    caption: "Collaborative problem-solving circles mentored by senior subject heads.",
+    image:
+      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80",
+  },
+];
+
+export const PRINCIPAL_MESSAGE = {
+  name: "Dr. Rajendra Kumar Sharma",
+  designation: "Principal • M.Sc., M.Ed., Ph.D. (22+ Years in CBSE Leadership)",
+  quote:
+    "True education blends strong Indian sanskar with modern scientific curiosity. At Surya Valley, every child is known by name, mentored personally, and kept connected with parents through complete digital transparency.",
+  highlights: [
+    "Daily 10:00 AM Auto-Absent WhatsApp Alert to Parents",
+    "Weekly Doubt-Clearing & Zero-Tuition CBSE Board Prep",
+    "Safe CCTV Campus with Verified Staff & GPS Buses",
+  ],
+  campusPhoto:
+    "https://images.unsplash.com/photo-1503676685182-2531a01b5b5c?auto=format&fit=crop&w=900&q=80",
+};
+
+export const BOARD_TOPPERS = [
+  { name: "Kavya Khandelwal", stream: "Class 12 Science", score: "97.6%", badge: "School Topper" },
+  { name: "Rohan Singh Rathore", stream: "Class 12 Commerce", score: "96.8%", badge: "District Merit" },
+  { name: "Ananya Agarwal", stream: "Class 10 CBSE", score: "98.2%", badge: "100 in Maths" },
+  { name: "Devansh Pareek", stream: "Class 10 CBSE", score: "96.4%", badge: "Olympiad Gold" },
+];
+
+export const PARENT_TESTIMONIALS = [
+  {
+    parent: "Mrs. Sunita Sharma",
+    child: "Mother of Aarav (Class 5-A)",
+    text: "Subah attendance mark hote hi phone par update aa jata hai aur teachers har bachhe par personal dhyan dete hain. Best school in Vaishali Nagar.",
+  },
+  {
+    parent: "Mr. Vivek Agarwal",
+    child: "Father of Ananya (Class 10)",
+    text: "Bina kisi bahar ki coaching ke meri beti ke 98.2% aaye. School ki pre-board test series aur discipline sach mein kamaal ka hai.",
+  },
+  {
+    parent: "Mrs. Pooja Rathore",
+    child: "Mother of Kabir (Class 8-B)",
+    text: "Padhai ke saath robotics, sports aur 26 Jan / Annual Day ke programs se bacche ka stage confidence bahut badh gaya hai.",
+  },
+];
+
+export const CBSE_DISCLOSURE_ITEMS = [
+  { label: "Name of School", value: "Surya Valley Sr. Sec. Public School, Jaipur" },
+  { label: "CBSE Affiliation No.", value: "CBSE/RAJ/1730942 (Valid till March 2030)" },
+  { label: "School Code", value: "10847 • Jaipur Region" },
+  { label: "Building & Fire Safety NOC", value: "Verified by Nagar Nigam Jaipur (2026–27)" },
+  { label: "Safe Drinking Water & Sanitation", value: "RO Plant + Certified Hygiene Audit" },
+  { label: "Academic Calendar & Fee Policy", value: "100% Transparent — Zero Hidden Charges" },
+];
+
 export interface WheelSlice {
   id: string;
   tag: string;
@@ -28,7 +158,7 @@ export interface WheelSlice {
   description: string;
   bullets: string[];
   accentBg: string;
-  emoji: string;
+  image: string;
 }
 
 export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
@@ -46,7 +176,8 @@ export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
       "Janmashtami Jhanki & Annual Day Mahotsav",
     ],
     accentBg: "from-amber-600 to-rose-700",
-    emoji: "🇮🇳",
+    image:
+      "https://images.unsplash.com/photo-1444623151656-030273ddb785?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "achievements",
@@ -62,7 +193,8 @@ export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
       "Best Emerging School Award — Jaipur Zone",
     ],
     accentBg: "from-yellow-600 to-amber-700",
-    emoji: "🏆",
+    image:
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "activities",
@@ -78,7 +210,8 @@ export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
       "Classical Music, Kathak & Fine Arts Studio",
     ],
     accentBg: "from-rose-700 to-red-900",
-    emoji: "🎭",
+    image:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "sports-trips",
@@ -94,7 +227,8 @@ export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
       "State-Level Cricket, Skating & Athletics Meets",
     ],
     accentBg: "from-emerald-700 to-teal-800",
-    emoji: "⚽",
+    image:
+      "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "programs",
@@ -110,7 +244,8 @@ export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
       "Paperless Fee Receipts & Digital Report Cards",
     ],
     accentBg: "from-indigo-700 to-blue-900",
-    emoji: "🔬",
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "career-guidance",
@@ -126,7 +261,8 @@ export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
       "Dedicated Spoken English & Personality Labs",
     ],
     accentBg: "from-purple-700 to-fuchsia-900",
-    emoji: "🎓",
+    image:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
@@ -314,12 +450,54 @@ export const DEMO_STUDENT_PORTAL = [
 ];
 
 export const CHIEF_GUEST_EVENTS = [
-  { num: "01", event: "Republic Day (26 Jan)", guest: "Col. Rajendra Singh Rathore (Retd.)", role: "Chief Guest • Flag Hoisting & Parade", gradient: "from-orange-700 via-amber-800 to-rose-950" },
-  { num: "02", event: "Independence Day (15 Aug)", guest: "Shri Devendra Kumar, RAS", role: "Chief Guest • Patriotism & Award Ceremony", gradient: "from-emerald-800 via-teal-900 to-slate-950" },
-  { num: "03", event: "Janmashtami Mahotsav", guest: "Dr. Meenakshi Sharma", role: "Guest of Honour • Cultural Jhanki & Dahi Handi", gradient: "from-amber-600 via-rose-800 to-purple-950" },
-  { num: "04", event: "Annual Day 'Udaan'", guest: "Prof. Arvind Pareek (RU Jaipur)", role: "Chief Guest • Academic Toppers Felicitation", gradient: "from-rose-700 via-red-900 to-stone-950" },
-  { num: "05", event: "Annual Sports Meet", guest: "Coach Mahendra Saini (State Athletics)", role: "Chief Guest • Inter-House Trophy", gradient: "from-sky-800 via-indigo-900 to-slate-950" },
-  { num: "06", event: "Science & Robotics Expo", guest: "Er. Kavita Choudhary (ISRO Alumna)", role: "Guest Judge • Young Innovator Awards", gradient: "from-violet-800 via-fuchsia-900 to-stone-950" },
+  {
+    num: "01",
+    event: "Republic Day (26 Jan)",
+    guest: "Col. Rajendra Singh Rathore (Retd.)",
+    role: "Chief Guest • Flag Hoisting & Parade",
+    image:
+      "https://images.unsplash.com/photo-1444623151656-030273ddb785?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    num: "02",
+    event: "Independence Day (15 Aug)",
+    guest: "Shri Devendra Kumar, RAS",
+    role: "Chief Guest • Patriotism & Award Ceremony",
+    image:
+      "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    num: "03",
+    event: "Janmashtami Mahotsav",
+    guest: "Dr. Meenakshi Sharma",
+    role: "Guest of Honour • Cultural Jhanki & Dahi Handi",
+    image:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    num: "04",
+    event: "Annual Day 'Udaan'",
+    guest: "Prof. Arvind Pareek (RU Jaipur)",
+    role: "Chief Guest • Academic Toppers Felicitation",
+    image:
+      "https://images.unsplash.com/photo-1503676685182-2531a01b5b5c?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    num: "05",
+    event: "Annual Sports Meet",
+    guest: "Coach Mahendra Saini (State Athletics)",
+    role: "Chief Guest • Inter-House Trophy",
+    image:
+      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    num: "06",
+    event: "Science & Robotics Expo",
+    guest: "Er. Kavita Choudhary (ISRO Alumna)",
+    role: "Guest Judge • Young Innovator Awards",
+    image:
+      "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80",
+  },
 ];
 
 export const CAREER_OPENINGS = [

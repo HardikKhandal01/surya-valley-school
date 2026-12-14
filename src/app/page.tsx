@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
@@ -13,6 +14,7 @@ import {
   Trophy,
   X,
 } from "lucide-react";
+import CampusShowcaseAndTrust from "@/components/CampusShowcaseAndTrust";
 import CampusWheelSection from "@/components/CampusWheelSection";
 import InteractiveAcademicBlocks from "@/components/InteractiveAcademicBlocks";
 import {
@@ -24,6 +26,8 @@ import {
 
 const SIDEBAR_LINKS = [
   { label: "Campus Culture Wheel", href: "#campus-wheel" },
+  { label: "Campus Photo Gallery", href: "#campus-gallery" },
+  { label: "Principal's Desk & Toppers", href: "#principals-desk" },
   { label: "Admission 2026–27 & Fees", href: "#admissions" },
   { label: "Syllabus Book (LKG – 12th)", href: "#syllabus" },
   { label: "Examination Center", href: "#exam-portal" },
@@ -82,6 +86,9 @@ export default function SchoolWebsitePage() {
           </a>
 
           <nav className="hidden lg:flex items-center gap-5 text-xs font-bold tracking-wide text-amber-100">
+            <a href="#campus-gallery" className="hover:text-amber-300 transition">
+              GALLERY
+            </a>
             <a href="#admissions" className="hover:text-amber-300 transition">
               ADMISSIONS 2026–27
             </a>
@@ -93,9 +100,6 @@ export default function SchoolWebsitePage() {
             </a>
             <a href="#student-portal" className="hover:text-amber-300 transition">
               STUDENT PORTAL
-            </a>
-            <a href="#chief-guests" className="hover:text-amber-300 transition">
-              EVENTS
             </a>
           </nav>
 
@@ -110,7 +114,6 @@ export default function SchoolWebsitePage() {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
 
-            {/* Hamburger Menu Button */}
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -152,7 +155,7 @@ export default function SchoolWebsitePage() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setSidebarOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-sm font-bold text-amber-50 hover:bg-white/10 transition"
+                    className="block rounded-xl px-4 py-2.5 text-sm font-bold text-amber-50 hover:bg-white/10 transition"
                   >
                     {link.label}
                   </a>
@@ -163,7 +166,7 @@ export default function SchoolWebsitePage() {
                     setSidebarOpen(false);
                     setShowPrivacy(true);
                   }}
-                  className="w-full text-left rounded-xl px-4 py-3 text-sm font-bold text-amber-200 hover:bg-white/10 transition"
+                  className="w-full text-left rounded-xl px-4 py-2.5 text-sm font-bold text-amber-200 hover:bg-white/10 transition"
                 >
                   Privacy Policy & Safety
                 </button>
@@ -190,13 +193,16 @@ export default function SchoolWebsitePage() {
 
       {/* MAIN CONTENT */}
       <main className="flex-1">
-        {/* 1. Video-Inspired Rotating Campus Wheel */}
+        {/* 1. Video-Inspired Rotating Campus Wheel with Real Photos */}
         <CampusWheelSection />
 
-        {/* 2. Admission 2026-27 Fee Catalogue + Open Syllabus Book + Exam Center & Student Portal */}
+        {/* 2. Trust Stats + Interactive Photo Carousel + Principal's Desk + Toppers + Parent Voices */}
+        <CampusShowcaseAndTrust />
+
+        {/* 3. Admission 2026-27 Fee Catalogue + Open Syllabus Book + Exam Center & Student Portal */}
         <InteractiveAcademicBlocks />
 
-        {/* 3. Video-Inspired Numbered 01-06 Chief Guests & Celebrations Gallery */}
+        {/* 4. Full-Bleed Photo Editorial 01-06 Chief Guests & Celebrations Gallery */}
         <section
           id="chief-guests"
           className="bg-white py-16 border-y border-stone-200"
@@ -221,22 +227,29 @@ export default function SchoolWebsitePage() {
               {CHIEF_GUEST_EVENTS.map((item) => (
                 <div
                   key={item.num}
-                  className={`rounded-3xl bg-gradient-to-br ${item.gradient} text-white p-6 flex flex-col justify-between min-h-[220px] shadow-lg hover:-translate-y-1.5 transition duration-300`}
+                  className="group relative rounded-3xl overflow-hidden text-white p-6 flex flex-col justify-between min-h-[250px] shadow-lg hover:-translate-y-1.5 transition duration-300 bg-stone-950"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-3xl font-black text-amber-400/90 font-mono">
+                  <img
+                    src={item.image}
+                    alt={item.event}
+                    className="absolute inset-0 h-full w-full object-cover opacity-75 group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#37050c]/95 via-[#37050c]/50 to-stone-950/35" />
+
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="text-3xl font-black text-amber-400 font-mono drop-shadow">
                       {item.num}
                     </span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+                    <span className="text-[11px] font-bold uppercase tracking-wider bg-stone-950/60 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
                       {item.event}
                     </span>
                   </div>
 
-                  <div className="pt-8">
-                    <h3 className="text-lg font-black leading-snug">
+                  <div className="relative z-10 pt-10">
+                    <h3 className="text-lg font-black leading-snug drop-shadow">
                       {item.guest}
                     </h3>
-                    <p className="text-xs text-amber-200/90 mt-1">{item.role}</p>
+                    <p className="text-xs text-amber-200 mt-1">{item.role}</p>
                   </div>
                 </div>
               ))}
@@ -244,7 +257,7 @@ export default function SchoolWebsitePage() {
           </div>
         </section>
 
-        {/* 4. Careers at Surya Valley */}
+        {/* 5. Careers at Surya Valley */}
         <section id="careers" className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -277,7 +290,9 @@ export default function SchoolWebsitePage() {
                   <p className="text-xs text-stone-500 mt-0.5">{job.type}</p>
                 </div>
                 <a
-                  href={`https://wa.me/${WEBSITE_SCHOOL_INFO.whatsapp}?text=${encodeURIComponent(`Hello Surya Valley School, I want to apply for ${job.role}.`)}`}
+                  href={`https://wa.me/${WEBSITE_SCHOOL_INFO.whatsapp}?text=${encodeURIComponent(
+                    `Hello Surya Valley School, I want to apply for ${job.role}.`
+                  )}`}
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-xl bg-stone-900 hover:bg-rose-900 text-white font-bold text-xs py-2 text-center transition"
@@ -290,7 +305,7 @@ export default function SchoolWebsitePage() {
         </section>
       </main>
 
-      {/* 5. GRAND HERITAGE MAROON FOOTER (Video 0:58 Style) */}
+      {/* 6. GRAND HERITAGE MAROON FOOTER */}
       <footer className="heritage-bg text-amber-50 border-t-4 border-amber-400">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-4">
