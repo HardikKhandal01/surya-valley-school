@@ -1,29 +1,378 @@
 export const WEBSITE_SCHOOL_INFO = {
   name: "Surya Valley Sr. Sec. Public School",
   shortName: "Surya Valley",
+  tagline: "Nurturing Confident & Future-Ready Learners",
   established: "2008",
   affiliationNo: "CBSE/RAJ/1730942",
+  schoolCode: "10847",
   session: "2026–27",
   address: "Sector 4, Vaishali Nagar, Jaipur, Rajasthan 302021",
   phone: "+91 141 235 8490",
   whatsapp: "919829054321",
+  whatsappDisplay: "+91 98290 54321",
   email: "office@suryavalley.edu.in",
   timings: "Mon – Sat: 8:00 AM – 2:00 PM",
   smartAppUrl: "https://surya-valley-school-app.vercel.app",
+  youtubeUrl: "https://www.youtube.com/@CBSE",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Vaishali+Nagar,Jaipur,Rajasthan+302021&output=embed",
+  socials: {
+    facebook: "https://facebook.com",
+    instagram: "https://instagram.com",
+    linkedin: "https://linkedin.com",
+    youtube: "https://youtube.com",
+  },
 };
 
 export const LIVE_ANNOUNCEMENTS = [
-  "ADMISSIONS OPEN FOR SESSION 2026–27 (LKG TO CLASS 12)",
-  "PRE-BOARD & ANNUAL EXAM DATESHEET RELEASED IN EXAMINATION CENTER",
-  "DECEMBER MONTHLY FEE DUE DATE: 10 DEC 2026 — PAY VIA SMART SCHOOL APP",
-  "ANNUAL SPORTS MEET & SCIENCE EXHIBITION ON 18 DEC 2026 AT JAIPUR CAMPUS",
+  "ADMISSIONS OPEN FOR SESSION 2026–27 (LKG TO CLASS 12) • APPLY ONLINE TODAY",
+  "100% CBSE CLASS 10 & 12 BOARD RESULTS FOR 10 CONSECUTIVE YEARS",
+  "PRE-BOARD & ANNUAL EXAM DATESHEET LIVE IN EXAMINATION CENTER",
+  "PAY MONTHLY FEES & DOWNLOAD REPORT CARDS INSTANTLY VIA SURYA VALLEY SMART APP",
+  "ANNUAL SCIENCE & ROBOTICS EXHIBITION AT VAISHALI NAGAR CAMPUS",
+];
+
+export interface HeroSlide {
+  id: string;
+  badge: string;
+  headline: string;
+  subheadline: string;
+  image: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string; external?: boolean };
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "hero-campus",
+    badge: "CBSE AFFILIATED • EST. 2008 • JAIPUR",
+    headline: "Where Indian Values Meet Future-Ready Education",
+    subheadline:
+      "NEP 2020 aligned curriculum, smart classrooms, Atal Tinkering Lab, and complete digital transparency for Jaipur families.",
+    image:
+      "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=1600&q=85",
+    primaryCta: { label: "Admissions 2026–27", href: "#admissions" },
+    secondaryCta: { label: "Explore Campus", href: "#campus-design" },
+  },
+  {
+    id: "hero-academics",
+    badge: "100% CBSE BOARD RESULT • 1:22 MENTOR RATIO",
+    headline: "Nurturing Confident Thinkers From LKG to Class 12",
+    subheadline:
+      "Concept-first NCERT teaching paired with Olympiad, JEE, NEET, CUET & Commerce foundation mentorship right inside school hours.",
+    image:
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=85",
+    primaryCta: { label: "View Syllabus Book", href: "#syllabus" },
+    secondaryCta: {
+      label: "Open Smart School App",
+      href: "https://surya-valley-school-app.vercel.app",
+      external: true,
+    },
+  },
+  {
+    id: "hero-innovation",
+    badge: "AI, ROBOTICS & HOLISTIC GROWTH",
+    headline: "A Safe, Smart Campus Designed for Curiosity",
+    subheadline:
+      "2-acre CCTV-monitored campus with GPS school buses, daily 10:00 AM parent attendance alerts, and 12+ co-curricular clubs.",
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=85",
+    primaryCta: { label: "Check Student Result", href: "#student-portal" },
+    secondaryCta: { label: "Book Campus Visit", href: "#quick-contact" },
+  },
 ];
 
 export const SCHOOL_TRUST_STATS = [
-  { value: "18+", label: "Years of Excellence", sub: "Est. 2008, Jaipur" },
-  { value: "1,850+", label: "Happy Students", sub: "LKG to Class 12" },
-  { value: "100%", label: "CBSE Board Result", sub: "10 Years Running" },
-  { value: "85+", label: "Qualified Faculty", sub: "1:22 Mentor Ratio" },
+  { numeric: 18, suffix: "+", label: "Years of Excellence", sub: "Est. 2008, Jaipur" },
+  { numeric: 1850, suffix: "+", label: "Happy Students", sub: "LKG to Class 12" },
+  { numeric: 100, suffix: "%", label: "CBSE Board Result", sub: "10 Years Running" },
+  { numeric: 85, suffix: "+", label: "Qualified Faculty", sub: "1:22 Mentor Ratio" },
+  { numeric: 3400, suffix: "+", label: "Proud Alumni", sub: "IIT, AIIMS & Global" },
+];
+
+export const WELCOME_PILLARS = [
+  "NEP 2020 & NCF 2023 Aligned Curriculum",
+  "100% CCTV Monitored & GPS Bus Fleet",
+  "Dedicated Atal Tinkering & Robotics Lab",
+  "Own Branded Smart School App (EN / हिंदी)",
+  "Zero-Tuition CBSE Board Prep System",
+  "12+ Sports, Music, MUN & Cultural Clubs",
+];
+
+export const PRINCIPAL_MESSAGE = {
+  name: "Dr. Rajendra Kumar Sharma",
+  designation: "Principal • M.Sc., M.Ed., Ph.D. (22+ Years in CBSE Leadership)",
+  headline: "Shaping Futures Through Discipline, Empathy & Innovation",
+  quote:
+    "True education blends strong Indian sanskar with fearless scientific curiosity. At Surya Valley, every child is known by name, mentored personally, and kept connected with parents through complete digital transparency.",
+  body:
+    "Our goal goes far beyond textbook marks. Through experiential STEM labs, stage confidence, sports discipline, and daily parent communication via our Smart School App, we prepare confident young citizens ready for both board examinations and life.",
+  highlights: [
+    "Daily 10:00 AM Auto-Absent WhatsApp Alert to Parents",
+    "Weekly Doubt-Clearing & Zero-Tuition CBSE Board Prep",
+    "Verified Faculty, Safe Campus & 1-Click Digital Certificates",
+  ],
+  portraitPhoto:
+    "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=85",
+};
+
+export interface FacultyMember {
+  name: string;
+  role: string;
+  qualification: string;
+  experience: string;
+  department: "Leadership" | "Science Hub" | "Commerce Hub" | "IT & STEM";
+  photo: string;
+}
+
+export const FACULTY_DIRECTORY: FacultyMember[] = [
+  {
+    name: "Dr. Rajendra Kumar Sharma",
+    role: "Principal",
+    qualification: "M.Sc., M.Ed., Ph.D.",
+    experience: "22+ Years CBSE Leadership",
+    department: "Leadership",
+    photo:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mrs. Sunanda Rathore",
+    role: "Vice Principal & Academic Head",
+    qualification: "M.A. English, B.Ed.",
+    experience: "18+ Years Experience",
+    department: "Leadership",
+    photo:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mrs. Anjali Rathore",
+    role: "Senior Coordinator (Primary)",
+    qualification: "M.A., B.Ed., Montessori Dip.",
+    experience: "14+ Years Experience",
+    department: "Leadership",
+    photo:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mr. Arvind Khandelwal",
+    role: "PGT Physics & JEE Mentor",
+    qualification: "M.Sc. Physics, B.Ed.",
+    experience: "15+ Years Experience",
+    department: "Science Hub",
+    photo:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Dr. Meenakshi Pareek",
+    role: "PGT Chemistry & Lab Head",
+    qualification: "M.Sc., Ph.D. Chemistry",
+    experience: "12+ Years Experience",
+    department: "Science Hub",
+    photo:
+      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mr. Harishankar Tiwari",
+    role: "PGT Mathematics",
+    qualification: "M.Sc. Maths, B.Ed.",
+    experience: "16+ Years Experience",
+    department: "Science Hub",
+    photo:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mrs. Seema Agarwal",
+    role: "PGT Accountancy & Finance",
+    qualification: "M.Com, CA Inter, B.Ed.",
+    experience: "13+ Years Experience",
+    department: "Commerce Hub",
+    photo:
+      "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mr. Nitin Choudhary",
+    role: "PGT Economics & BST",
+    qualification: "M.A. Economics, B.Ed.",
+    experience: "11+ Years Experience",
+    department: "Commerce Hub",
+    photo:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Mr. Praveen Sharma",
+    role: "PGT Computer Science & AI",
+    qualification: "MCA, M.Tech (IT)",
+    experience: "10+ Years Experience",
+    department: "IT & STEM",
+    photo:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    name: "Ms. Ritu Shekhawat",
+    role: "ATL Robotics & Coding Lead",
+    qualification: "B.Tech ECE, STEM Certified",
+    experience: "8+ Years Experience",
+    department: "IT & STEM",
+    photo:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
+  },
+];
+
+export const ACADEMIC_PROGRAMS = [
+  {
+    stage: "Foundational Wing",
+    classes: "LKG – Class II",
+    tag: "NEP Play-Way",
+    description:
+      "Activity-based Montessori learning focused on joyful phonics, early numeracy, fine motor skills, storytelling, and stage confidence.",
+    image:
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    stage: "Primary Wing",
+    classes: "Classes III – V",
+    tag: "Concept Clarity",
+    description:
+      "Strong NCERT foundation in English, Hindi, Maths, EVS, and computer literacy with visual smart-board demonstrations and reading clubs.",
+    image:
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    stage: "Middle Wing",
+    classes: "Classes VI – VIII",
+    tag: "STEM & Projects",
+    description:
+      "Hands-on Physics, Chemistry & Biology lab practicals, Scratch/Python coding, Olympiad prep, and inter-school debate & MUN exposure.",
+    image:
+      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    stage: "Senior Secondary",
+    classes: "Classes IX – XII",
+    tag: "Board & Career Hub",
+    description:
+      "CBSE Board mastery across Science, Commerce & Humanities backed by integrated mentorship for JEE, NEET, CUET, CA & NDA.",
+    image:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+  },
+];
+
+export interface CampusFacilityPlugin {
+  id: string;
+  name: string;
+  shortLabel: string;
+  tagline: string;
+  description: string;
+  specs: string[];
+  image: string;
+  secondaryImage: string;
+}
+
+export const CAMPUS_FACILITY_PLUGINS: CampusFacilityPlugin[] = [
+  {
+    id: "smart-class",
+    name: "Smart Digital Classrooms",
+    shortLabel: "Smart Classes",
+    tagline: "Interactive 4K Panels & Airy Ergonomic Seating",
+    description:
+      "Every classroom features interactive touch panels, animated 3D NCERT modules, natural cross-ventilation, and a strict 1:22 mentor ratio so no child is left behind.",
+    specs: ["75-inch Interactive Boards", "Ergonomic Student Desks", "Audio-Visual NCERT Library"],
+    image:
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "science-labs",
+    name: "Composite Science Laboratories",
+    shortLabel: "Science Labs",
+    tagline: "Dedicated Physics, Chemistry & Biology Wings",
+    description:
+      "Separate CBSE-standard laboratories stocked with modern apparatus, digital microscopes, fume safety setups, and trained lab assistants for hands-on experimentation.",
+    specs: ["Separate Phy / Chem / Bio Labs", "Safety Gear & First-Aid", "CBSE Practical Exam Ready"],
+    image:
+      "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "computer-ai",
+    name: "Computer Science & AI Lab",
+    shortLabel: "Computer & AI",
+    tagline: "1:1 Workstations for Python, Web & CBSE IT 402",
+    description:
+      "High-speed fiber-connected lab where students build real Python projects, learn safe digital citizenship, and practice AI literacy from Class 6 onwards.",
+    specs: ["60+ Dedicated Workstations", "Python, Scratch & AI Modules", "Firewall & Cyber Safety"],
+    image:
+      "https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "atl-robotics",
+    name: "Atal Tinkering & Robotics Lab",
+    shortLabel: "Robotics Lab",
+    tagline: "3D Printing, Arduino Sensors & Young Innovators",
+    description:
+      "Our innovation hub encourages students to design real-world working prototypes, smart irrigation models, and robotics projects for national exhibitions.",
+    specs: ["3D Printers & Robotics Kits", "Mentored by Tech Experts", "Annual Innovation Expo"],
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "library",
+    name: "Central Reading Library",
+    shortLabel: "Library",
+    tagline: "8,000+ Books, Journals & Digital Issue Tracker",
+    description:
+      "A peaceful reading sanctuary offering NCERT references, Olympiad guides, biographies, and Hindi/English literature tracked seamlessly through our Smart School App.",
+    specs: ["8,000+ Curated Volumes", "Quiet Study Reading Zone", "App-Linked Book Tracking"],
+    image:
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "sports",
+    name: "Sports Arena & Yoga Ground",
+    shortLabel: "Sports Complex",
+    tagline: "2-Acre Turf, Basketball, Skating, Chess & Yoga",
+    description:
+      "Daily physical education led by NIS-trained coaches fostering stamina, teamwork, and district/state-level participation across indoor and outdoor sports.",
+    specs: ["Cricket, Basketball & Athletics", "Indoor Chess & Table Tennis", "Morning Yoga & Martial Arts"],
+    image:
+      "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1517649763962-0c62326601db?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "cafeteria",
+    name: "Hygienic Campus Cafeteria",
+    shortLabel: "Cafeteria",
+    tagline: "Fresh Nutritious Meals & RO Purified Water",
+    description:
+      "Clean, FSSAI-compliant dining zone serving freshly prepared vegetarian snacks and balanced meals, with zero-junk-food school guidelines and RO water coolers on every floor.",
+    specs: ["100% Pure Veg & Hygienic", "RO + UV Drinking Water", "Supervised Dining Area"],
+    image:
+      "https://images.unsplash.com/photo-1567521464027-f127ff144326?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    id: "transport-safety",
+    name: "GPS Buses & 24x7 CCTV Safety",
+    shortLabel: "Transport & CCTV",
+    tagline: "Verified Drivers, Lady Attendants & 1-Tap App Call",
+    description:
+      "Safe commuting across Vaishali Nagar, Mansarovar, and Jhotwara with speed-governed buses, trained lady attendants, CCTV coverage, and instant driver contact inside the Parent App.",
+    specs: ["120+ HD CCTV Cameras", "GPS-Tracked Jaipur Bus Routes", "1-Tap Call Driver in App"],
+    image:
+      "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=700&q=80",
+  },
 ];
 
 export interface CampusPhotoItem {
@@ -101,19 +450,35 @@ export const CAMPUS_PHOTO_CAROUSEL: CampusPhotoItem[] = [
   },
 ];
 
-export const PRINCIPAL_MESSAGE = {
-  name: "Dr. Rajendra Kumar Sharma",
-  designation: "Principal • M.Sc., M.Ed., Ph.D. (22+ Years in CBSE Leadership)",
-  quote:
-    "True education blends strong Indian sanskar with modern scientific curiosity. At Surya Valley, every child is known by name, mentored personally, and kept connected with parents through complete digital transparency.",
-  highlights: [
-    "Daily 10:00 AM Auto-Absent WhatsApp Alert to Parents",
-    "Weekly Doubt-Clearing & Zero-Tuition CBSE Board Prep",
-    "Safe CCTV Campus with Verified Staff & GPS Buses",
-  ],
-  campusPhoto:
-    "https://images.unsplash.com/photo-1503676685182-2531a01b5b5c?auto=format&fit=crop&w=900&q=80",
-};
+export const SMART_APP_HIGHLIGHTS = [
+  {
+    role: "For Parents & Students",
+    points: [
+      "Zero-password Roll No. access to Results & Report Card PDF",
+      "Online UPI Fee Payment with instant printable Receipt PDF",
+      "Daily Homework, Mon–Sat Timetable & 1-Tap Call Bus Driver",
+      "1-Tap English / हिंदी Bilingual Toggle",
+    ],
+  },
+  {
+    role: "For Teachers & Faculty",
+    points: [
+      "14-Class Attendance Hub (LKG–12th) with 4-Digit PIN Lock",
+      "10:00 AM Auto-Absent WhatsApp Parent Alerts",
+      "1-Click Daily Homework Publisher synced to parents",
+      "Digital Self Check-in & Online Leave Requests",
+    ],
+  },
+  {
+    role: "For Principal Admin",
+    points: [
+      "1-Click Sudden Holiday / Collector Leave Red Alert Broadcast",
+      "1-Click Official TC, Bonafide & Character Certificate PDF",
+      "Campus Expense Sheet, CSV Export & Auto Staff Payroll",
+      "18 Security Locks + 20 Live Alerts + SHA-256 Data Vault",
+    ],
+  },
+];
 
 export const BOARD_TOPPERS = [
   { name: "Kavya Khandelwal", stream: "Class 12 Science", score: "97.6%", badge: "School Topper" },
@@ -147,123 +512,6 @@ export const CBSE_DISCLOSURE_ITEMS = [
   { label: "Building & Fire Safety NOC", value: "Verified by Nagar Nigam Jaipur (2026–27)" },
   { label: "Safe Drinking Water & Sanitation", value: "RO Plant + Certified Hygiene Audit" },
   { label: "Academic Calendar & Fee Policy", value: "100% Transparent — Zero Hidden Charges" },
-];
-
-export interface WheelSlice {
-  id: string;
-  tag: string;
-  title: string;
-  shortLabel: string;
-  highlight: string;
-  description: string;
-  bullets: string[];
-  accentBg: string;
-  image: string;
-}
-
-export const CAMPUS_WHEEL_SLICES: WheelSlice[] = [
-  {
-    id: "chief-guests",
-    tag: "CULTURE & PRIDE",
-    title: "Chief Guests & Grand Celebrations",
-    shortLabel: "Chief Guests",
-    highlight: "26 Jan • 15 Aug • Janmashtami",
-    description:
-      "Every national festival and cultural celebration is graced by IAS officers, educators, defense veterans, and community leaders who inspire our students.",
-    bullets: [
-      "26 Jan Republic Day Parade & Cultural March",
-      "15 Aug Independence Day Flag Hoisting",
-      "Janmashtami Jhanki & Annual Day Mahotsav",
-    ],
-    accentBg: "from-amber-600 to-rose-700",
-    image:
-      "https://images.unsplash.com/photo-1444623151656-030273ddb785?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "achievements",
-    tag: "EXCELLENCE RECORD",
-    title: "Academic & Board Achievements",
-    shortLabel: "Achievements",
-    highlight: "100% CBSE Board Result",
-    description:
-      "Consistent 100% pass record in CBSE Class 10 & 12 with 42+ students scoring above 95% and national medals in Science & Maths Olympiads.",
-    bullets: [
-      "District Merit Holders in Class 12 Science & Commerce",
-      "18 National Olympiad Gold Medals (2025–26)",
-      "Best Emerging School Award — Jaipur Zone",
-    ],
-    accentBg: "from-yellow-600 to-amber-700",
-    image:
-      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "activities",
-    tag: "HOLISTIC GROWTH",
-    title: "Co-Curricular & Student Clubs",
-    shortLabel: "Activities",
-    highlight: "12+ Active Student Clubs",
-    description:
-      "Beyond textbooks: Robotics, English Debate, Rajasthani Folk Dance, Classical Music, Vedic Maths, and Fine Arts nurture confident young leaders.",
-    bullets: [
-      "Atal Tinkering & Robotics Innovation Club",
-      "Inter-School Debate, Quiz & MUN Society",
-      "Classical Music, Kathak & Fine Arts Studio",
-    ],
-    accentBg: "from-rose-700 to-red-900",
-    image:
-      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "sports-trips",
-    tag: "OUTDOOR SPIRIT",
-    title: "Sports Arena & Educational Trips",
-    shortLabel: "Games & Trips",
-    highlight: "2-Acre Ground + Annual Tours",
-    description:
-      "Dedicated coaching in Cricket, Basketball, Athletics, Yoga & Chess, paired with annual educational excursions across Jaipur and Rajasthan.",
-    bullets: [
-      "Annual Jaipur Science Park & Planetarium Visit",
-      "Nahargarh Heritage Trek & Nature Camp",
-      "State-Level Cricket, Skating & Athletics Meets",
-    ],
-    accentBg: "from-emerald-700 to-teal-800",
-    image:
-      "https://images.unsplash.com/photo-1592066575517-58df903152f2?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "programs",
-    tag: "SMART CAMPUS",
-    title: "Modern Labs & Digital Programs",
-    shortLabel: "Programs",
-    highlight: "Smart Boards + AI-Safe Campus",
-    description:
-      "Interactive digital classrooms, composite Science labs, 8,000+ book library, CCTV-monitored corridors, and our own Surya Valley Smart School App.",
-    bullets: [
-      "100% CCTV Monitored & GPS Bus Tracking",
-      "10:00 AM Auto-Absent WhatsApp Parent Alert",
-      "Paperless Fee Receipts & Digital Report Cards",
-    ],
-    accentBg: "from-indigo-700 to-blue-900",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "career-guidance",
-    tag: "FUTURE READY",
-    title: "Foundation & Career Mentorship",
-    shortLabel: "Careers",
-    highlight: "JEE • NEET • CUET • NDA Prep",
-    description:
-      "Structured career counselling from Class 9 onwards with foundation workshops for IIT-JEE, NEET, CA, CLAT, and NDA right inside school hours.",
-    bullets: [
-      "Monthly Alumni & Industry Expert Talks",
-      "Aptitude Mapping & Stream Selection Guidance",
-      "Dedicated Spoken English & Personality Labs",
-    ],
-    accentBg: "from-purple-700 to-fuchsia-900",
-    image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
-  },
 ];
 
 export interface ClassFeeCatalogItem {
@@ -480,7 +728,7 @@ export const CHIEF_GUEST_EVENTS = [
     guest: "Prof. Arvind Pareek (RU Jaipur)",
     role: "Chief Guest • Academic Toppers Felicitation",
     image:
-      "https://images.unsplash.com/photo-1503676685182-2531a01b5b5c?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
   },
   {
     num: "05",
@@ -488,7 +736,7 @@ export const CHIEF_GUEST_EVENTS = [
     guest: "Coach Mahendra Saini (State Athletics)",
     role: "Chief Guest • Inter-House Trophy",
     image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80",
   },
   {
     num: "06",

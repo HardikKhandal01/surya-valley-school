@@ -5,8 +5,8 @@
 :root {
   --maroon-deep: #4e0914;
   --maroon-main: #7a1320;
-  --parchment: #f7efe4;
-  --parchment-card: #fffaf2;
+  --parchment: #faf6f0;
+  --parchment-card: #fffcf7;
   --gold-accent: #d99b26;
   --ink-dark: #1d0c10;
 }
@@ -26,16 +26,19 @@ body {
   background: radial-gradient(circle at 20% 20%, #8f1827 0%, #5c0b16 55%, #37050c 100%);
 }
 
-.parchment-wheel {
-  background: radial-gradient(circle, #fff8ec 0%, #f1e2cb 68%, #dec5a0 100%);
-  box-shadow: 0 30px 70px -15px rgba(25, 4, 8, 0.55), inset 0 0 35px rgba(122, 19, 32, 0.14);
-}
-
 .book-spread {
-  background: linear-gradient(90deg, #fffaf0 0%, #f5e9d5 48%, #e2cfb1 50%, #f5e9d5 52%, #fffaf0 100%);
-  box-shadow: 0 28px 60px -18px rgba(34, 10, 14, 0.35);
+  background: linear-gradient(
+    90deg,
+    #fffaf0 0%,
+    #f5e9d5 48%,
+    #e2cfb1 50%,
+    #f5e9d5 52%,
+    #fffaf0 100%
+  );
+  box-shadow: 0 24px 55px -18px rgba(34, 10, 14, 0.28);
 }
 
+/* Live Billboard Announcement Marquee */
 @keyframes marqueeScroll {
   0% {
     transform: translateX(0%);
@@ -48,29 +51,48 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 28s linear infinite;
+  animation: marqueeScroll 32s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-@keyframes curtainFade {
+/* Dignified Ken Burns Slow Zoom for Hero Campus Photos */
+@keyframes kenBurnsSlow {
   0% {
-    opacity: 1;
     transform: scale(1);
   }
-  80% {
-    opacity: 1;
-    transform: scale(1.02);
-  }
   100% {
-    opacity: 0;
-    transform: scale(1.06);
-    pointer-events: none;
+    transform: scale(1.07);
   }
 }
 
-.splash-curtain {
-  animation: curtainFade 1.35s ease-in-out forwards;
+.animate-ken-burns {
+  animation: kenBurnsSlow 8s ease-out forwards;
+}
+
+/* Subtle School-Grade Card & Image Transitions */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible,
+  .animate-ken-burns,
+  .animate-marquee {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
