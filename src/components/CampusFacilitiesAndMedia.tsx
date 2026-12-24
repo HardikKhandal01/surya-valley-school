@@ -24,8 +24,8 @@ import {
   Star,
   Trophy,
   Utensils,
-  Youtube,
 } from "lucide-react";
+import { YoutubeIcon } from "@/components/SocialIcons";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import {
   BOARD_TOPPERS,
@@ -383,7 +383,7 @@ export default function CampusFacilitiesAndMedia({
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-5 py-2.5 transition"
                 >
-                  <Youtube className="h-4 w-4" />
+                  <YoutubeIcon className="h-4 w-4" />
                   <span>Watch on YouTube</span>
                 </a>
               </div>

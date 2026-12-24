@@ -6,11 +6,8 @@ import {
   Briefcase,
   CheckCircle2,
   ExternalLink,
-  Facebook,
   FileCheck2,
   GraduationCap,
-  Instagram,
-  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -20,8 +17,14 @@ import {
   ShieldCheck,
   Trophy,
   X,
-  Youtube,
 } from "lucide-react";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  YoutubeIcon,
+} from "@/components/SocialIcons";
+
 import CampusFacilitiesAndMedia from "@/components/CampusFacilitiesAndMedia";
 import HeroAndAboutSection from "@/components/HeroAndAboutSection";
 import InteractiveAcademicBlocks from "@/components/InteractiveAcademicBlocks";
@@ -215,7 +218,7 @@ export default function SchoolWebsitePage() {
           aria-label="Facebook"
           className="h-10 w-10 rounded-r-xl bg-[#1877F2] text-white flex items-center justify-center shadow-md hover:w-12 transition-all"
         >
-          <Facebook className="h-4 w-4" />
+          <FacebookIcon className="h-4 w-4" />
         </a>
         <a
           href={WEBSITE_SCHOOL_INFO.socials.instagram}
@@ -224,7 +227,7 @@ export default function SchoolWebsitePage() {
           aria-label="Instagram"
           className="h-10 w-10 rounded-r-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white flex items-center justify-center shadow-md hover:w-12 transition-all"
         >
-          <Instagram className="h-4 w-4" />
+          <InstagramIcon className="h-4 w-4" />
         </a>
         <a
           href={WEBSITE_SCHOOL_INFO.socials.linkedin}
@@ -233,7 +236,7 @@ export default function SchoolWebsitePage() {
           aria-label="LinkedIn"
           className="h-10 w-10 rounded-r-xl bg-[#0A66C2] text-white flex items-center justify-center shadow-md hover:w-12 transition-all"
         >
-          <Linkedin className="h-4 w-4" />
+          <LinkedinIcon className="h-4 w-4" />
         </a>
         <a
           href={WEBSITE_SCHOOL_INFO.socials.youtube}
@@ -242,7 +245,7 @@ export default function SchoolWebsitePage() {
           aria-label="YouTube"
           className="h-10 w-10 rounded-r-xl bg-[#FF0000] text-white flex items-center justify-center shadow-md hover:w-12 transition-all"
         >
-          <Youtube className="h-4 w-4" />
+          <YoutubeIcon className="h-4 w-4" />
         </a>
       </div>
 
@@ -698,7 +701,7 @@ export default function SchoolWebsitePage() {
                 rel="noreferrer"
                 className="h-9 w-9 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-stone-950 flex items-center justify-center transition"
               >
-                <Facebook className="h-4 w-4" />
+                <FacebookIcon className="h-4 w-4" />
               </a>
               <a
                 href={WEBSITE_SCHOOL_INFO.socials.instagram}
@@ -706,7 +709,7 @@ export default function SchoolWebsitePage() {
                 rel="noreferrer"
                 className="h-9 w-9 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-stone-950 flex items-center justify-center transition"
               >
-                <Instagram className="h-4 w-4" />
+                <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href={WEBSITE_SCHOOL_INFO.socials.linkedin}
@@ -714,7 +717,7 @@ export default function SchoolWebsitePage() {
                 rel="noreferrer"
                 className="h-9 w-9 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-stone-950 flex items-center justify-center transition"
               >
-                <Linkedin className="h-4 w-4" />
+                <LinkedinIcon className="h-4 w-4" />
               </a>
               <a
                 href={WEBSITE_SCHOOL_INFO.socials.youtube}
@@ -722,7 +725,7 @@ export default function SchoolWebsitePage() {
                 rel="noreferrer"
                 className="h-9 w-9 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-stone-950 flex items-center justify-center transition"
               >
-                <Youtube className="h-4 w-4" />
+                <YoutubeIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
